@@ -1,0 +1,81 @@
+name: IPGeolocation.io
+shortDescription: IP geolocation, security, ASN, abuse contacts, timezone, astronomy, and user-agent parsing
+description: |
+  Official MCP server from IPGeolocation.io for IP intelligence and time-based lookups. It exposes tools for IP geolocation, VPN/proxy and threat detection, ASN details, abuse contacts, timezone lookup and conversion, astronomy data, and user-agent parsing.
+
+  ## Features
+  - Unified IP lookup with optional security and abuse modules
+  - VPN, proxy, Tor, bot, and threat-score detection
+  - ASN lookup with peers, upstreams, downstreams, routes, and WHOIS
+  - Abuse contact lookup for reporting IP-based incidents
+  - Timezone lookup and timezone conversion by place, coordinates, airport, or IP
+  - Astronomy lookup and date-range astronomy time series
+  - User-agent parsing and bulk parsing support
+
+  ## What you'll need to connect
+
+  **Required:**
+  - **IPGeolocation API Key**: Get a free or paid API key at [app.ipgeolocation.io/signup](https://app.ipgeolocation.io/signup)
+
+metadata:
+  categories: Maps, Security, Developer Tools
+icon: https://static.ipgeolocation.io/web-assets/images/brand/ipgeolocation-logo-with-bg.svg
+repoURL: https://github.com/IPGeolocation/ipgeolocation-io-mcp
+env:
+  - key: IPGEOLOCATION_API_KEY
+    name: IPGeolocation API Key
+    required: true
+    sensitive: true
+    description: Your IPGeolocation.io API key. Free and paid keys are supported.
+toolPreview:
+  - name: lookup_ip
+    description: Unified IP lookup for location, timezone, ASN, company, network, currency, security, and abuse data.
+    params:
+      ip: Optional IPv4 or IPv6 address or domain to look up
+      include: Optional extra modules such as security or abuse
+      fields: Optional comma-separated response fields to keep
+  - name: check_security
+    description: Check an IP for VPN, proxy, Tor, bot, spam, attacker, relay, and threat-score signals.
+    params:
+      ip: Optional IPv4 or IPv6 address to check
+      fields: Optional comma-separated response fields to keep
+  - name: lookup_asn
+    description: Look up extended ASN details including peers, upstreams, downstreams, routes, and WHOIS.
+    params:
+      asn: Optional AS number such as AS13335
+      ip: Optional IP address to resolve to an ASN
+      include: Optional extra datasets such as peers, upstreams, routes, or whois_response
+  - name: get_abuse_contact
+    description: Return abuse reporting details for an IP, including route, organization, address, email, and phone data.
+    params:
+      ip: Optional IPv4 or IPv6 address to check
+      fields: Optional comma-separated response fields to keep
+  - name: get_timezone
+    description: Look up timezone details by IANA timezone, coordinates, location, IP, airport code, or UN/LOCODE.
+    params:
+      tz: Optional IANA timezone name
+      location: Optional city or address string
+      ip: Optional IPv4 or IPv6 address
+  - name: convert_timezone
+    description: Convert a time between two timezones, locations, airports, coordinates, or UN/LOCODEs.
+    params:
+      time: Optional source time in yyyy-MM-dd HH:mm or yyyy-MM-dd HH:mm:ss format
+      tz_from: Optional source IANA timezone
+      tz_to: Optional destination IANA timezone
+  - name: get_astronomy
+    description: Return sunrise, sunset, moonrise, moonset, twilight, day length, and moon phase data.
+    params:
+      location: Optional city or address string
+      ip: Optional IPv4 or IPv6 address
+      date: Optional date in YYYY-MM-DD format
+  - name: parse_user_agent
+    description: Parse a user-agent string into browser, device, OS, and engine details.
+    params:
+      uaString: The user-agent string to parse
+runtime: containerized
+containerizedConfig:
+  image: ghcr.io/obot-platform/mcp-images/ipgeolocation:1.0.13
+  port: 8099
+  path: /
+  args:
+    - ipgeolocation-io-mcp
