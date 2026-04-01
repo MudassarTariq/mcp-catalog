@@ -74,7 +74,7 @@ toolPreview:
       uaString: The user-agent string to parse
 runtime: containerized
 containerizedConfig:
-  image: ghcr.io/obot-platform/mcp-images/ipgeolocation:1.0.13
+  image: ghcr.io/obot-platform/mcp-images/ipgeolocation-io-mcp:1.0.13
   port: 8099
   path: /
   args:
